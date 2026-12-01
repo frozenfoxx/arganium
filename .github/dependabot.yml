@@ -6,6 +6,10 @@
 version: 2
 updates:
   - package-ecosystem: "bundler" # See documentation for possible values
-    directory: "/" # Location of package manifests
+    directory: "/gloom" # Location of package manifests (Gemfile lives in gloom/)
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "docker"
+    directory: "/" # Dockerfile at repo root
     schedule:
       interval: "weekly"

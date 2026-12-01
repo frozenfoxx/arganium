@@ -1,0 +1,31 @@
+# TEMPORARY: generates gloom/Gemfile.lock in the same environment as the Docker image.
+# Remove once the lockfile is committed.
+name: Generate Gemfile.lock
+
+on:
+  push:
+    branches: [ 'fix/dependabot' ]
+    paths: [ '.github/workflows/gen-lockfile.yml' ]
+
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    container: ubuntu:24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install Ruby
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y ruby ruby-dev build-essential
+          gem install bundler
+      - name: Lock gems
+        working-directory: gloom
+        run: |
+          ruby -v
+          bundle lock --add-platform x86_64-linux
+          bundle lock --update --bundler
+          cat Gemfile.lock
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gemfile-lock
+          path: gloom/Gemfile.lock

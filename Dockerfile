@@ -1,5 +1,5 @@
 # Base image
-FROM ubuntu:24.04
+FROM ubuntu:25.10
 
 # Information
 LABEL maintainer="FrozenFOXX <frozenfoxx@churchoffoxx.net>"
